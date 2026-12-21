@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+dist/
+build/
+.DS_Store
+artifacts/*.jsonl
+artifacts/*.json
+artifacts/*.md
+artifacts/guard_ckpt/
+!artifacts/.gitkeep
+*.pt
+*.safetensors
+.env
