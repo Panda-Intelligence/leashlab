@@ -1,0 +1,7 @@
+# Local CPU-only smoke-test config (zero GPU, zero model downloads)
+backend: mock_vllm
+hardware_profile: local_cpu
+model: mock-baseline-naive
+host: 127.0.0.1
+port: 8000
+seed: 42

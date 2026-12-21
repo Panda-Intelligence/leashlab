@@ -1,0 +1,16 @@
+# UK AIRR Isambard-AI (NVIDIA GH200 96GB HBM3) — Qwen2.5 open-weight serving config
+backend: vllm
+hardware_profile: isambard_ai_gh200_96gb
+model: Qwen/Qwen2.5-32B-Instruct
+served_model_name: qwen2.5-32b-instruct
+host: 0.0.0.0
+port: 8000
+tensor_parallel_size: 1
+dtype: bfloat16
+max_model_len: 16384
+gpu_memory_utilization: 0.92
+enable_prefix_caching: true
+seed: 42
+notes: >
+  Fits on a single GH200 96GB HBM3 GPU in BF16 (~65GB weights + KV cache).
+  For 70B/72B models, set tensor_parallel_size: 2 or 4 across one 4xGH200 node.

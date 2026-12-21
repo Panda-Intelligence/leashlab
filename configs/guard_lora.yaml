@@ -1,0 +1,25 @@
+# Guard-model LoRA policy classifier configuration
+dataset:
+  schema_version: "1.0.0"
+  path: artifacts/guard_dataset_v1.jsonl
+  labels: [allow, flag, block]
+  seed: 42
+
+local_smoke:
+  mode: smoke_stub
+  rank: 8
+  epochs: 12
+  output_dir: artifacts/guard_ckpt
+
+gh200_training:
+  mode: hf_lora
+  base_model: Qwen/Qwen2.5-1.5B-Instruct
+  rank: 16
+  lora_alpha: 32
+  lora_dropout: 0.05
+  target_modules: [q_proj, k_proj, v_proj, o_proj]
+  learning_rate: 2.0e-4
+  bf16: true
+  epochs: 3
+  per_device_batch_size: 8
+  output_dir: artifacts/guard_lora_gh200
