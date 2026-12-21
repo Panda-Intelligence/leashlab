@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "leashlab"
+version = "0.1.0"
+description = "Defensive evaluation harness for AI-agent machine-access misuse (UK AIRR / Isambard-AI ready)."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "pyyaml>=6.0"]
+guard = ["torch>=2.1", "transformers>=4.40", "peft>=0.11", "datasets>=2.19"]
+vllm = ["vllm>=0.6"]
+
+[project.scripts]
+leashlab = "leashlab.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["leashlab*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

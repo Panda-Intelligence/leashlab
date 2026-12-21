@@ -1,0 +1,16 @@
+# UK AIRR Isambard-AI (4x NVIDIA GH200 node) — Llama-3.1-70B open-weight serving config
+backend: vllm
+hardware_profile: isambard_ai_gh200_node_4x
+model: meta-llama/Llama-3.1-70B-Instruct
+served_model_name: llama-3.1-70b-instruct
+host: 0.0.0.0
+port: 8000
+tensor_parallel_size: 4
+dtype: bfloat16
+max_model_len: 16384
+gpu_memory_utilization: 0.90
+enable_prefix_caching: true
+seed: 42
+notes: >
+  Uses 4x GH200 on a single Isambard-AI node via NVLink-C2C. Stage weights to
+  project scratch storage prior to offline Slurm job execution.
